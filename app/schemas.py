@@ -1,6 +1,7 @@
 from enum import StrEnum
 
 from pydantic import BaseModel, Field
+from typing import Literal
 
 
 class Category(StrEnum):
@@ -18,6 +19,8 @@ class ChatMessage(BaseModel):
 class ServiceRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4_000)
     history: list[ChatMessage] = Field(default_factory=list, max_length=20)
+    customer_id: str | None = Field(default=None, max_length=200)
+    response_language: Literal["en", "pt-BR"] | None = None
 
 
 class ServiceResponse(BaseModel):
@@ -25,3 +28,4 @@ class ServiceResponse(BaseModel):
     category: Category
     human_handoff: bool
     handoff_reason: str | None = None
+    priority: str | None = None

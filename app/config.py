@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -10,6 +11,7 @@ class Settings(BaseSettings):
 
     app_name: str = "24/7 Customer Support API"
     environment: str = "development"
+    response_language: Literal["auto", "en", "pt-BR"] = "auto"
     llm_model: str = "openai/gpt-4o-mini"
     llm_api_key: str | None = None
     llm_api_base: str | None = None
