@@ -19,6 +19,15 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = Field(default=30, gt=0)
     knowledge_dir: Path = Path("knowledge_base")
     max_knowledge_chars: int = Field(default=20_000, gt=0)
+    meta_verify_token: str | None = None
+    meta_access_token: str | None = None
+    meta_app_secret: str | None = None
+    meta_graph_version: str = "v21.0"
+    whatsapp_phone_number_id: str | None = None
+    meta_auto_reply: bool = False
+    session_ttl_seconds: int = Field(default=3600, gt=0)
+    max_session_history_messages: int = Field(default=20, gt=0, le=20)
+    max_sessions: int = Field(default=10_000, gt=0)
 
 
 @lru_cache
